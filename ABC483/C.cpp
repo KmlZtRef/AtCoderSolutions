@@ -1,3 +1,6 @@
+// AtCoder Beginner Contest 482, Question C - Band Count
+// https://atcoder.jp/contests/abc482/tasks/abc482_c
+
 #include <bits/stdc++.h>
 #define rep(i, n) for (int i = 0; i < (n); ++i)
 #define idx(a, i) (*(a + i))
@@ -62,6 +65,6 @@ int main()
     delete[] main;
     delete[] sub;
 
-    system("pause");
+    // system("pause");
     return 0;
 }

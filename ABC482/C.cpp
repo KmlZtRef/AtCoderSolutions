@@ -9,11 +9,8 @@ int main()
     int h, w, n, q;
     cin >> h >> w >> n >> q;
 
-    int *row = new int[h];
-    int *col = new int[w];
-
-    rep(i, h) idx(row, i) = 0;
-    rep(i, w) idx(col, i) = 0;
+    vector<int> row;
+    vector<int> col;
 
     rep(i, n)
     {
@@ -21,14 +18,12 @@ int main()
         cin >> x >> y;
         x--;
         y--;
-        idx(row, x)++;
-        idx(col, y)++;
+        row.push_back(x);
+        col.push_back(y);
     }
 
-    for (int i = 1; i < h; ++i)
-        idx(row, i) += idx(row, i - 1);
-    for (int i = 1; i < w; ++i)
-        idx(col, i) += idx(col, i - 1);
+    sort(row.begin(), row.end());
+    sort(col.begin(), col.end());
 
     rep(i, q)
     {
@@ -40,13 +35,11 @@ int main()
             cin >> u >> d;
             u--;
             d--;
-            int sum;
-            if (u == 0)
-                sum = idx(row, d);
-            else
-                sum = idx(row, d) - idx(row, u - 1);
+            int ans =
+                upper_bound(row.begin(), row.end(), d) -
+                lower_bound(row.begin(), row.end(), u);
 
-            cout << sum << endl;
+            cout << ans << '\n';
         }
         else if (query == 2)
         {
@@ -54,18 +47,13 @@ int main()
             cin >> l >> r;
             l--;
             r--;
-            int sum;
-            if (l == 0)
-                sum = idx(col, r);
-            else
-                sum = idx(col, r) - idx(col, l - 1);
+            int ans =
+                upper_bound(col.begin(), col.end(), r) -
+                lower_bound(col.begin(), col.end(), l);
 
-            cout << sum << endl;
+            cout << ans << '\n';
         }
     }
-
-    delete[] row;
-    delete[] col;
 
     system("pause");
     return 0;

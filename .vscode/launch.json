@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "d:/Documents/VSCode/C++/AlgorithmTraining/AtCoder/ABC483",
-      "program": "d:/Documents/VSCode/C++/AlgorithmTraining/AtCoder/ABC483/build/Debug/outDebug",
+      "cwd": "d:/Documents/VSCode/C++/AlgorithmTraining/AtCoder/ABC484",
+      "program": "d:/Documents/VSCode/C++/AlgorithmTraining/AtCoder/ABC484/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
